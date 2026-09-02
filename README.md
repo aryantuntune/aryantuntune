@@ -16,6 +16,9 @@
   <a href="https://github.com/aryantuntune">
     <img src="https://img.shields.io/badge/GitHub-aryantuntune-181717?logo=github&logoColor=white" alt="GitHub"/>
   </a>
+  <a href="https://aryantuntune.tech">
+    <img src="https://img.shields.io/badge/Portfolio-aryantuntune.tech-FF5722?logo=googlechrome&logoColor=white" alt="Portfolio"/>
+  </a>
 </p>
 
 ---
