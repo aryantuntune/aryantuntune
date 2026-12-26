@@ -40,6 +40,10 @@ query($login: String!) {
 }
 """
 
+# Markup, styling and config languages are left out so the chart shows code.
+SKIP_LANGS = {"HTML", "CSS", "SCSS", "Sass", "Less", "Blade", "Handlebars", "EJS", "Jupyter Notebook",
+              "Dockerfile", "Makefile", "Procfile", "Batchfile", "PowerShell", "Smarty", "Twig"}
+
 FONT = "font-family:'Courier New',Courier,'Liberation Mono',monospace;font-weight:700;"
 
 
@@ -69,6 +73,8 @@ def summarize(u):
     for r in repos:
         for e in r["languages"]["edges"]:
             n = e["node"]["name"]
+            if n in SKIP_LANGS:
+                continue
             langs.setdefault(n, [0, e["node"]["color"] or "#8f97c9"])
             langs[n][0] += e["size"]
     total = sum(v[0] for v in langs.values()) or 1
@@ -121,7 +127,7 @@ def render(s, updated):
         rows = [("CONTRIBUTIONS (LAST YEAR)", s["contrib"], "#7cffcb"), ("COMMITS", s["commits"], "#5fd3ff"),
                 ("CURRENT STREAK (DAYS)", s["streak"], "#ff5c8a"), ("LONGEST STREAK (DAYS)", s["longest"], "#ffd166"),
                 ("BEST SINGLE DAY", s["best"], "#c38bff"), ("PUBLIC REPOS", s["repos"], "#ff9f5c"),
-                ("STARS EARNED", s["stars"], "#7cffcb")]
+                ("PULL REQUESTS (LAST YEAR)", s["prs"], "#7cffcb")]
         for i, (k, v, c) in enumerate(rows):
             y = 96 + i * 40
             out.append(text(44, y, f"{i+1}.", 16, "#8f97c9"))
@@ -129,7 +135,7 @@ def render(s, updated):
             out.append(text(470, y, f"{v:06d}", 20, c, "end"))
             out.append(f'<rect x="80" y="{y+10}" width="390" height="2" fill="#2c2466"/>')
         out.append('<line x1="510" y1="74" x2="510" y2="384" stroke="#2c2466" stroke-width="2"/>')
-        out.append(text(540, 96, "MOST USED LANGUAGES (PUBLIC REPOS)", 14, "#ffd166"))
+        out.append(text(540, 96, "TOP LANGUAGES (PUBLIC CODE)", 14, "#ffd166"))
         for i, (n, frac, color) in enumerate(s["langs"]):
             y = 124 + i * 30
             w = max(4, int(300 * frac))

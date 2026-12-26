@@ -16,14 +16,14 @@
 
 <p align="center">
   <b>LEVEL SELECT</b>&nbsp;&nbsp;
-  <a href="#story">Story</a> ·
-  <a href="#character">Character</a> ·
-  <a href="#main-quests">Main quests</a> ·
-  <a href="#side-quests">Side quests</a> ·
-  <a href="#inventory">Inventory</a> ·
-  <a href="#achievements">Achievements</a> ·
-  <a href="#manual">Manual</a> ·
-  <a href="#arcade">Arcade</a>
+  <a href="#user-content-story">Story</a> ·
+  <a href="#user-content-character">Character</a> ·
+  <a href="#user-content-main-quests">Main quests</a> ·
+  <a href="#user-content-side-quests">Side quests</a> ·
+  <a href="#user-content-inventory">Inventory</a> ·
+  <a href="#user-content-achievements">Achievements</a> ·
+  <a href="#user-content-manual">Manual</a> ·
+  <a href="#user-content-arcade">Arcade</a>
 </p>
 
 <a name="story"></a>

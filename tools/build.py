@@ -27,9 +27,13 @@ def esc(t):
     return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
-def svg(w, h, body, label, style=""):
+CRISP = ''
+
+
+def svg(w, h, body, label, style="", crisp=True):
+    CRISP = ' shape-rendering="crispEdges"' if crisp else ''
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
-            f'role="img" aria-label="{esc(label)}">\n<title>{esc(label)}</title>\n'
+            f'role="img" aria-label="{esc(label)}"{CRISP}>\n<title>{esc(label)}</title>\n'
             f'<defs><style>.m{{{FONT}}}{style}</style></defs>\n{body}\n</svg>\n')
 
 
@@ -380,7 +384,7 @@ def build_inventory():
             d += 1
         y += 128
     style = ".pop{animation:pop .4s ease-out both;transform-box:fill-box;transform-origin:center}@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}"
-    write("inventory.svg", svg(1000, 600, body, "Inventory of tools: Python, FastAPI, SQLAlchemy, PostgreSQL, Redis, Node.js, TypeScript, pytest, Next.js, React, Expo, Flutter, Tauri, Rust, Svelte, Vitest, Docker, Kubernetes, Nginx, GitHub Actions, Grafana, Linux, Bash, OpenWrt, Claude, Ollama, Hugging Face, TensorFlow Lite, OpenCV, Go, Kafka, Git", style))
+    write("inventory.svg", svg(1000, 600, body, "Inventory of tools: Python, FastAPI, SQLAlchemy, PostgreSQL, Redis, Node.js, TypeScript, pytest, Next.js, React, Expo, Flutter, Tauri, Rust, Svelte, Vitest, Docker, Kubernetes, Nginx, GitHub Actions, Grafana, Linux, Bash, OpenWrt, Claude, Ollama, Hugging Face, TensorFlow Lite, OpenCV, Go, Kafka, Git", style, crisp=False))
 
 
 # ---------------------------------------------------------------- achievements
@@ -467,7 +471,7 @@ def build_controller():
         lab += f'<path d="M {anchor_x} {y-6} L {px} {py}" stroke="{c}" stroke-width="2" stroke-dasharray="4 4" fill="none" opacity=".7"/>'
         lab += text(x, y - 10, k, 14, c) + text(x, y + 10, v, 13, INK)
     body = frame(1000, 360) + text(44, 52, "GAME MANUAL · CONTROLS", 20, GOLD) + pad + lab
-    write("controller.svg", svg(1000, 360, body, "Controls: design the data model first, ship small, pick proven tools, build with AI agents, test, review every diff, operate with backups and monitors", style))
+    write("controller.svg", svg(1000, 360, body, "Controls: design the data model first, ship small, pick proven tools, build with AI agents, test, review every diff, operate with backups and monitors", style, crisp=False))
 
 
 # ---------------------------------------------------------------- continue
