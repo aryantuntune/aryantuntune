@@ -1,0 +1,48 @@
+name: Arcade (snake + high scores)
+
+# Redraws the contribution snake and the high-score board every day and
+# publishes both to the "output" branch, which the README reads from.
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arcade
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      # Runs first so dist/ belongs to the runner user; the snake step is a Docker
+      # action and would otherwise create dist/ as root.
+      - name: Draw the high-score board
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/scoreboard.py "${{ github.repository_owner }}" dist/scoreboard.svg
+
+      - name: Draw the snake from the contribution graph
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg
+            dist/snake-dark.svg?palette=github-dark
+
+      - name: Publish to the output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+          jekyll: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
